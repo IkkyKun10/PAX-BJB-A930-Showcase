@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAX BJB A930 — EDC Payment Portfolio Showcase</title>
+  <style>
+    :root {
+      --navy: #173d71;
+      --blue: #2f6ab8;
+      --cyan: #0ca1f7;
+      --orange: #FD4800;
+      --bg: #f0f3f6;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dbe3ec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      background: linear-gradient(135deg, #0f294d 0%, var(--navy) 55%, var(--blue) 100%);
+      color: #ffffff;
+      padding: 40px 0 56px;
+    }
+    .hero-img {
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 28px;
+      display: block;
+    }
+    .hero-meta {
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(12, 161, 247, 0.2);
+      border: 1px solid rgba(12, 161, 247, 0.5);
+      color: #e0f2fe;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+    .subtitle {
+      max-width: 760px;
+      margin: 0 auto 20px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.05rem;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    main {
+      padding: 48px 0 72px;
+    }
+    section {
+      margin-bottom: 52px;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(23, 61, 113, 0.05);
+    }
+    .feature-card h3 {
+      color: var(--navy);
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+    }
+    .feature-card ul {
+      padding-left: 18px;
+      color: #475569;
+      font-size: 0.94rem;
+    }
+    .feature-card li { margin-bottom: 6px; }
+    .ui-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .ui-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(23, 61, 113, 0.07);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .ui-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(23, 61, 113, 0.14);
+    }
+    .ui-card img {
+      width: 100%;
+      max-width: 260px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .ui-card h4 {
+      color: var(--navy);
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .ui-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .tech-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .tech-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.9rem;
+    }
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-height: 90vh;
+      max-width: 90vw;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <img src="docs/images/hero_pax_bjb_a930.jpg" alt="PAX BJB A930 EDC Payment Terminal" class="hero-img" />
+      <div class="hero-meta">
+        <span class="pill">PORTFOLIO SHOWCASE • PRIVATE SOURCE</span>
+        <h1>PAX BJB A930 — Aplikasi EDC Payment Bank BJB</h1>
+        <p class="subtitle">
+          Aplikasi terminal Electronic Data Capture (EDC) Android untuk layanan Perbankan, Mini Banking, PPOB, QRIS, Penerimaan Negara (MPN G2/G3), dan Pembayaran Kartu EMV pada perangkat PAX A930.
+        </p>
+        <div class="badges">
+          <span class="badge">Android API 19–25</span>
+          <span class="badge">Java 8</span>
+          <span class="badge">PAX A930</span>
+          <span class="badge">EMV Contact &amp; Contactless</span>
+          <span class="badge">NeptuneLite SDK</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2 class="section-title">Fitur &amp; Kapabilitas Utama</h2>
+      <p class="section-desc">Dirancang untuk mendukung transaksi agen dan merchant secara cepat, aman, dan terintegrasi penuh dengan perangkat keras EDC.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>🏦 Mini Banking &amp; EMV</h3>
+          <ul>
+            <li>Setor Tunai &amp; Tarik Tunai</li>
+            <li>Transfer Antar Rekening &amp; Antar Bank</li>
+            <li>Swipe, Insert Chip, &amp; Tap NFC</li>
+            <li>Pre-Auth, Void, Installment &amp; Info Saldo</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>🧾 Layanan Negara &amp; PPOB</h3>
+          <ul>
+            <li>MPN G2 &amp; MPN G3 Penerimaan Negara</li>
+            <li>BPJS Ketenagakerjaan (Daftar &amp; Bayar)</li>
+            <li>PBB-P2 &amp; E-Samsat</li>
+            <li>Pulsa, Paket Data, PLN, PDAM, Pascabayar</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>📱 QRIS &amp; Dompet Digital</h3>
+          <ul>
+            <li>Generate QRIS Dinamis &amp; Statis</li>
+            <li>Inquiry Status Pembayaran QR</li>
+            <li>Pemindaian QR via Kamera Terminal</li>
+            <li>Dukungan E-Cash &amp; Dana</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>🛡️ Keamanan &amp; Terminal</h3>
+          <ul>
+            <li>Operator Login &amp; Inactivity Timeout</li>
+            <li>Settlement Batch &amp; Cetak Struk Termal</li>
+            <li>PED / PINPad &amp; TMK Key Loading</li>
+            <li>Integrasi Manajemen PAXSTORE</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">UI Showcase</h2>
+      <p class="section-desc">Klik gambar untuk memperbesar ilustrasi antarmuka aplikasi berdasarkan kode layout XML project.</p>
+      <div class="ui-grid">
+        <div class="ui-card" onclick="openLightbox('docs/images/ui_login_operator.png')">
+          <img src="docs/images/ui_login_operator.png" alt="Login Operator" />
+          <h4>1. Login Operator</h4>
+          <p>Otentikasi ID &amp; PIN operator dengan keypad POS bawaan.</p>
+        </div>
+        <div class="ui-card" onclick="openLightbox('docs/images/ui_main_menu.png')">
+          <img src="docs/images/ui_main_menu.png" alt="Menu Utama" />
+          <h4>2. Menu Utama</h4>
+          <p>Grid menu 3 kolom untuk akses cepat seluruh layanan EDC.</p>
+        </div>
+        <div class="ui-card" onclick="openLightbox('docs/images/ui_card_payment.png')">
+          <img src="docs/images/ui_card_payment.png" alt="Pembayaran Kartu EMV" />
+          <h4>3. Pembayaran Kartu (EMV)</h4>
+          <p>Pembacaan kartu Swipe, Insert Chip, dan Tap NFC.</p>
+        </div>
+        <div class="ui-card" onclick="openLightbox('docs/images/ui_qris_scan.png')">
+          <img src="docs/images/ui_qris_scan.png" alt="QRIS Payment" />
+          <h4>4. QRIS Payment</h4>
+          <p>Tampilan kode QR dinamis beserta nominal &amp; timer berlaku.</p>
+        </div>
+        <div class="ui-card" onclick="openLightbox('docs/images/ui_ppob_services.png')">
+          <img src="docs/images/ui_ppob_services.png" alt="BPJS TK, MPN G3 & PPOB" />
+          <h4>5. BPJS TK, MPN G3 &amp; PPOB</h4>
+          <p>Layanan pembayaran iuran, pajak daerah, &amp; penerimaan negara.</p>
+        </div>
+        <div class="ui-card" onclick="openLightbox('docs/images/ui_settlement.png')">
+          <img src="docs/images/ui_settlement.png" alt="Total Settlement" />
+          <h4>6. Settlement &amp; Rekap</h4>
+          <p>Rekapitulasi batch per layanan, total nominal, fee, &amp; cetak struk.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Tech Stack</h2>
+      <p class="section-desc">Teknologi dan SDK yang digunakan pada arsitektur multi-modul (:app &amp; :eemv).</p>
+      <div class="tech-grid">
+        <span class="tech-pill">Java 8</span>
+        <span class="tech-pill">Android SDK (API 19–25)</span>
+        <span class="tech-pill">PAX NeptuneLiteApi</span>
+        <span class="tech-pill">PAXSTORE SDK</span>
+        <span class="tech-pill">EMV L1/L2 &amp; Contactless</span>
+        <span class="tech-pill">Gradle Multi-Module</span>
+        <span class="tech-pill">Glide &amp; Support v7</span>
+        <span class="tech-pill">SLF4J &amp; SonarQube</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    PAX BJB A930 — Public Portfolio Showcase &bull; Source code utama bersifat private/proprietary.
+  </footer>
+
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Preview" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+  </script>
+</body>
+</html>
